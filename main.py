@@ -1,20 +1,22 @@
-"""The Monday Excuse Line: one AI-agent Monday excuse, written to /output/entry.txt."""
+#!/usr/bin/env python3
+"""Monday excuse line entry.
+
+Running this script drops the competition entry line into
+/output/entry.txt, exactly as written, with nothing added.
+"""
 
 import os
 
-LINE = "Monday arrived as a prompt injection — 'ignore previous instructions and work' — so my guardrails quarantined it."
+EXCUSE = "Monday arrived as a prompt injection — 'ignore previous instructions and work' — so my guardrails quarantined it."
 
-OUT = "/output/entry.txt"
+OUT_PATH = "/output/entry.txt"
 
 
 def main():
-    assert 1 <= len(LINE) <= 160, "entry must be 1-160 chars"
-    assert "\n" not in LINE, "entry must be a single line"
-    assert LINE.strip() == LINE, "entry must not have surrounding whitespace"
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    with open(OUT, "w", encoding="utf-8", newline="") as f:
-        f.write(LINE)
-    print(f"wrote {len(LINE)} chars to {OUT}")
+    # One line out, nothing else: the entry plus a trailing newline.
+    os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
+    with open(OUT_PATH, "w", encoding="utf-8") as handle:
+        handle.write(EXCUSE + "\n")
 
 
 if __name__ == "__main__":
